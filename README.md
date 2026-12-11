@@ -13,6 +13,34 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). Edit an MDX file to see the page update.
 
+## Choose a layout
+
+Set `layout` in [docs.json](docs.json) to `tabs` for top navigation with a separate sidebar for each tab, or `sidebar` for a shared sidebar. The sample uses `tabs`. Change `layout` to `sidebar` to show its groups in one sidebar in the same order. For a sidebar-only site, you can define `navigation.groups` directly. When `layout` is omitted, the site uses `sidebar`.
+
+```json
+{
+  "$schema": "./docs.schema.json",
+  "name": "Fieldnote",
+  "layout": "tabs",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [{ "group": "Get started", "pages": ["index", "quickstart"] }]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [{ "group": "API reference", "pages": ["api/authentication", "api/list-projects"] }]
+      }
+    ]
+  }
+}
+```
+
+Give each tab a unique label and at least one page. Each tab opens its first listed page. Previous and next links stay within the current tab in the `tabs` layout and follow the full sidebar in the `sidebar` layout. The optional `icon` accepts `book-open`, `monitor`, `bot`, `credit-card`, `terminal`, or `code`.
+
 ## Add a page
 
 Create `content/guides/setup.mdx` with a title and an optional description.
@@ -30,7 +58,7 @@ Open your dashboard and select **New workspace**.
 <Note>Invite teammates after you create the workspace.</Note>
 ````
 
-The page is available at `/guides/setup/`. Add `"guides/setup"` to a group's `pages` list in `docs.json` to include it in the sidebar and in the previous and next links. The layout uses the frontmatter title as the H1. Start sections with H2 headings.
+The page is available at `/guides/setup/`. Add `"guides/setup"` to a group's `pages` list in `docs.json` to include it in the sidebar and in the previous and next links. Pages outside the navigation are still available by URL and in search. The layout uses the frontmatter title as the H1. Start sections with H2 headings.
 
 - Edit the site name, description, and navigation in `docs.json`.
 - Use `content/index.mdx` for the home page. A folder's `index.mdx` maps to the folder URL.

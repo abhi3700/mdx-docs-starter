@@ -1,19 +1,33 @@
 {
+  "$schema": "./docs.schema.json",
   "name": "Fieldnote",
   "description": "Guides and API reference for Fieldnote.",
+  "layout": "tabs",
   "navigation": {
-    "groups": [
+    "tabs": [
       {
-        "group": "Get started",
-        "pages": ["index", "quickstart"]
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["index", "quickstart"]
+          },
+          {
+            "group": "Guides",
+            "pages": ["guides/write-mdx"]
+          }
+        ]
       },
       {
-        "group": "Guides",
-        "pages": ["guides/write-mdx"]
-      },
-      {
-        "group": "API reference",
-        "pages": ["api/authentication", "api/list-projects"]
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "API reference",
+            "pages": ["api/authentication", "api/list-projects"]
+          }
+        ]
       }
     ]
   }

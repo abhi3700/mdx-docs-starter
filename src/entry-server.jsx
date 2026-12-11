@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { App } from './App.jsx'
-import { findPage, navigation, site } from './catalog.js'
+import { findPage, navigationFor, site } from './catalog.js'
 
 export { paths, searchIndex } from './catalog.js'
 
@@ -10,6 +10,7 @@ const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
 
 export function renderDocument(template, path) {
   const page = findPage(path)
+  const navigation = navigationFor(page)
   const title = page?.path === '/' ? site.name : `${page?.title ?? 'Page not found'} · ${site.name}`
   const description = page?.description || site.description
   const head = [

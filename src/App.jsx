@@ -13,15 +13,49 @@ import {
   X,
 } from 'lucide-react'
 import { mdxComponents } from './mdx-components.jsx'
+import { tabIcons } from './navigation-icons.js'
 import { withBase } from './urls.js'
 
 const themeKey = 'docs-theme'
 
+function SectionTabs({ tabs, active }) {
+  const nav = useRef(null)
+
+  useEffect(() => {
+    const scroller = nav.current
+    const current = scroller.querySelector('[aria-current="true"]')
+    if (!current) return
+
+    const { left, right } = current.getBoundingClientRect()
+    const bounds = scroller.getBoundingClientRect()
+    if (left < bounds.left) scroller.scrollLeft += left - bounds.left
+    else if (right > bounds.right) scroller.scrollLeft += right - bounds.right
+  }, [active])
+
+  return (
+    <nav className="docs-tabs" aria-label="Documentation sections" ref={nav}>
+      <ul>
+        {tabs.map(({ label, path, icon }) => {
+          const Icon = tabIcons[icon]
+          return (
+            <li key={label}>
+              <a href={withBase(path)} aria-current={label === active ? 'true' : undefined}>
+                {Icon && <Icon aria-hidden="true" />}
+                {label}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
 function Navigation({ groups, page, open }) {
   return (
     <nav className="docs-nav" id="docs-navigation" aria-label="Documentation" data-open={open}>
-      {groups.map(({ label, pages }) => (
-        <div className="nav-group" key={label}>
+      {groups.map(({ label, pages }, index) => (
+        <div className="nav-group" key={`${label}-${index}`}>
           <p className="nav-label">{label}</p>
           <ul>
             {pages.map(({ path, title }) => (
@@ -316,9 +350,10 @@ function Article({ page }) {
 
 export function App({ page, site, navigation }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const { tabs, groups } = navigation
 
   return (
-    <>
+    <div className="docs-shell" data-layout={site.layout}>
       <a className="skip-link" href="#main-content">Skip to content <ArrowDown aria-hidden="true" /></a>
       <header className="site-header">
         <div className="header-inner">
@@ -341,14 +376,15 @@ export function App({ page, site, navigation }) {
             </button>
           </div>
         </div>
+        {tabs.length > 0 && <SectionTabs tabs={tabs} active={page?.tab} />}
       </header>
       <div className="docs-layout">
-        <Navigation groups={navigation} page={page} open={mobileNavOpen} />
+        <Navigation groups={groups} page={page} open={mobileNavOpen} />
         <main className="docs-main" id="main-content" tabIndex={-1}>
           <Article page={page} />
           <PageOutline headings={page?.headings} />
         </main>
       </div>
-    </>
+    </div>
   )
 }

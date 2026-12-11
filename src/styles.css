@@ -139,6 +139,15 @@ svg {
   height: 18px;
 }
 
+.docs-shell {
+  --tabs-height: 0px;
+  --sticky-header-height: calc(var(--header-height) + var(--tabs-height) + 1px);
+}
+
+.docs-shell[data-layout='tabs'] {
+  --tabs-height: 48px;
+}
+
 .site-header {
   position: sticky;
   z-index: 10;
@@ -156,6 +165,61 @@ svg {
   min-height: var(--header-height);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+.docs-tabs {
+  max-width: var(--layout-width);
+  height: var(--tabs-height);
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--strong-border) transparent;
+}
+
+.docs-tabs ul {
+  display: flex;
+  gap: clamp(1.1rem, 2.6vw, 2.5rem);
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.docs-tabs a {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-start: 2px;
+  border-block-end: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 620;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.docs-tabs a:hover {
+  color: var(--text);
+}
+
+.docs-tabs a:focus-visible {
+  outline-offset: -2px;
+}
+
+.docs-tabs a[aria-current='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.docs-tabs svg {
+  width: 17px;
+  height: 17px;
 }
 
 .site-brand {
@@ -392,8 +456,8 @@ kbd {
 
 .docs-nav, .page-outline {
   position: sticky;
-  top: var(--header-height);
-  max-height: calc(100vh - var(--header-height));
+  top: var(--sticky-header-height);
+  max-height: calc(100vh - var(--sticky-header-height));
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -450,7 +514,7 @@ kbd {
   grid-template-columns: minmax(0, 740px) minmax(145px, 190px);
   gap: clamp(1.7rem, 4vw, 4.5rem);
   min-width: 0;
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: var(--sticky-header-height);
 }
 
 .docs-article {
@@ -504,7 +568,7 @@ kbd {
   color: var(--text);
   font-weight: 650;
   line-height: 1.25;
-  scroll-margin-top: calc(var(--header-height) + 1rem);
+  scroll-margin-top: calc(var(--sticky-header-height) + 1rem);
 }
 
 .mdx-content h2 {
@@ -1000,6 +1064,10 @@ a.doc-card:hover {
     --header-height: 58px;
   }
 
+  .docs-shell[data-layout='tabs'] {
+    --tabs-height: 44px;
+  }
+
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 0.3rem;
@@ -1038,7 +1106,7 @@ a.doc-card:hover {
   .docs-nav {
     display: none;
     z-index: 9;
-    max-height: calc(100dvh - var(--header-height));
+    max-height: calc(100dvh - var(--sticky-header-height));
     margin-inline: calc(-1 * var(--gutter));
     padding: 1rem var(--gutter) 1.25rem;
     border-bottom: 1px solid var(--border);

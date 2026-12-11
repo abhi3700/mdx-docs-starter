@@ -1,0 +1,39 @@
+---
+title: List projects
+description: Return the projects in a workspace in descending creation order.
+eyebrow: API reference
+---
+
+```http
+GET /v1/workspaces/{workspace_id}/projects
+```
+
+## Parameters
+
+| Name | Location | Description |
+| --- | --- | --- |
+| `workspace_id` | Path | Required workspace ID. |
+| `limit` | Query | Page size from 1 to 100. Defaults to 20. |
+| `cursor` | Query | Cursor from the previous response. Omit for the first page. |
+
+## Example response
+
+```json
+{
+  "data": [
+    { "id": "prj_atlas", "name": "Atlas" },
+    { "id": "prj_beacon", "name": "Beacon" }
+  ],
+  "next_cursor": "c_example"
+}
+```
+
+## Pagination
+
+Pass `next_cursor` from the response as the `cursor` query parameter. Continue until the response returns `next_cursor: null`.
+
+```bash
+curl --get https://api.fieldnote.example/v1/workspaces/ws_demo/projects \
+  --data-urlencode "cursor=c_example" \
+  -H "Authorization: Bearer $FIELDNOTE_TOKEN"
+```

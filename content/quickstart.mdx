@@ -1,0 +1,49 @@
+---
+title: Quickstart
+description: Authenticate and list the projects in a workspace with a single API request.
+eyebrow: Get started
+---
+
+## Make your first request
+
+The examples use `curl` and a shell environment variable for your API token.
+
+<Steps>
+  <Step title="Set your API token">
+
+  Store the token in an environment variable for the current shell session.
+
+  ```bash
+  export FIELDNOTE_TOKEN="your_token_here"
+  ```
+
+  </Step>
+  <Step title="Choose a workspace">
+
+  Copy the workspace ID from Workspace settings. The request below uses `ws_demo` as an example.
+
+  </Step>
+  <Step title="List projects">
+
+  Send the workspace ID in the URL and the token in the request header.
+
+  ```bash
+  curl https://api.fieldnote.example/v1/workspaces/ws_demo/projects \
+    -H "Authorization: Bearer $FIELDNOTE_TOKEN"
+  ```
+
+  </Step>
+</Steps>
+
+## Read the response
+
+The API returns projects in `data` and a `next_cursor` when another page is available.
+
+```json
+{
+  "data": [{ "id": "prj_atlas", "name": "Atlas" }],
+  "next_cursor": null
+}
+```
+
+<Tip>See [List projects](/api/list-projects/#pagination) for a request that uses a cursor.</Tip>

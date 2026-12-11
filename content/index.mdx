@@ -1,0 +1,33 @@
+---
+title: Fieldnote Docs
+description: Build with the Fieldnote API. Make your first request, browse the reference, or learn how to write pages for this docs site.
+eyebrow: Overview
+---
+
+## Explore the docs
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart/">
+    Set up a token and make your first API request.
+  </Card>
+  <Card title="Writing MDX" icon="file-text" href="/guides/write-mdx/">
+    Add a page and use cards, callouts, and code blocks.
+  </Card>
+  <Card title="Authentication" icon="key" href="/api/authentication/">
+    Send bearer tokens and handle authorization errors.
+  </Card>
+  <Card title="List projects" icon="folder" href="/api/list-projects/">
+    Read a workspace’s projects with cursor pagination.
+  </Card>
+</CardGroup>
+
+## Make a request
+
+Each API request includes a workspace ID in the path and a token in the `Authorization` header.
+
+```bash
+curl https://api.fieldnote.example/v1/workspaces/ws_demo/projects \
+  -H "Authorization: Bearer $FIELDNOTE_TOKEN"
+```
+
+<Note>Fieldnote is a sample product. The API host and credentials on these pages are examples.</Note>

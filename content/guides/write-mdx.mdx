@@ -1,0 +1,46 @@
+---
+title: Writing MDX
+description: Create a page and add components to your Markdown.
+eyebrow: Guides
+---
+
+## Add a page
+
+Create an `.mdx` file under `content/`. The file `content/guides/new-page.mdx` becomes `/guides/new-page/`. Add the route to a navigation group in `docs.json` to show it in the sidebar.
+
+Use frontmatter to set the page title and description. Start the body with an `##` heading when you need a section.
+
+```mdx
+---
+title: New page
+description: Describe what readers can do on this page.
+---
+
+## First section
+
+Write your instructions here.
+```
+
+## Use components
+
+### Callouts
+
+Use `<Note>`, `<Tip>`, and `<Warning>` for short messages. Add `title="…"` when the message needs a heading.
+
+<Tip title="Preview while editing">Run `npm run dev` and save your MDX file to see the changes in Vite.</Tip>
+
+### Cards and steps
+
+Wrap related links in `<CardGroup cols={2}>`. Use `<Steps>` and `<Step title="…">` when readers need to follow an order.
+
+```mdx
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart/">
+    Make your first request.
+  </Card>
+</CardGroup>
+```
+
+## Link to a section
+
+Use the page route and the heading’s URL fragment. For example, `[Pagination](/api/list-projects/#pagination)` opens the [pagination section](/api/list-projects/#pagination).

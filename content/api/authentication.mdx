@@ -1,0 +1,24 @@
+---
+title: Authentication
+description: Authenticate API requests with a bearer token and identify common authorization errors.
+eyebrow: API reference
+---
+
+## Send a bearer token
+
+Create an API token in Workspace settings, then pass it in the `Authorization` header of each request.
+
+```http
+Authorization: Bearer YOUR_TOKEN
+```
+
+<Warning>Keep tokens in server-side environment variables or a secret manager. Revoke a token if it is exposed.</Warning>
+
+## Troubleshoot errors
+
+| Status | Meaning | What to check |
+| --- | --- | --- |
+| `401` | Missing, invalid, or revoked token | Check the header and generate a new token if needed. |
+| `403` | The token lacks access to this workspace | Check the workspace ID and token scopes. |
+
+The [List projects](/api/list-projects/) endpoint requires the `projects:read` scope.
